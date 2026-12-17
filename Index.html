@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bapan Custom Studio | Handmade Bangles & Viral Gifts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+      background: #fff7f9;
+      color: #2b1d22;
+      padding-bottom: 90px;
+    }
+    /* Top Notice Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #b80f57, #e11d74);
+      color: #fff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    /* Header */
+    header {
+      background: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand h1 {
+      font-size: 18px;
+      color: #b80f57;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .brand p {
+      font-size: 11px;
+      color: #6b555d;
+    }
+    .cart-btn {
+      background: #b80f57;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cart-badge {
+      background: #ffd166;
+      color: #2b1d22;
+      padding: 2px 7px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #ffe3ec, #fff0f5);
+      padding: 22px 16px;
+      text-align: center;
+      border-bottom: 1px solid #f7c6d7;
+    }
+    .hero h2 {
+      font-size: 20px;
+      color: #8f0b43;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 13px;
+      color: #5c434c;
+      margin-bottom: 12px;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #fff;
+      border: 1px solid #f2b6ca;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b80f57;
+    }
+    /* Product Grid */
+    .section-title {
+      padding: 18px 16px 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #2b1d22;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 12px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(184, 15, 87, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      background: #f3e6eb;
+    }
+    .card-body {
+      padding: 10px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      line-height: 1.3;
+      height: 34px;
+      overflow: hidden;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #b80f57;
+    }
+    .old-price {
+      font-size: 11px;
+      color: #9e8a91;
+      text-decoration: line-through;
+    }
+    .size-select {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #e2c5d0;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .add-btn {
+      width: 100%;
+      background: #b80f57;
+      color: #fff;
+      border: none;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .add-btn:active { transform: scale(0.98); }
+
+    /* Trust / Policy Strip */
+    .trust-box {
+      margin: 20px 12px 0;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #f4d3df;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #4f3a41;
+    }
+    .trust-box h3 {
+      color: #b80f57;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    /* Cart Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 24px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #666;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ebd5dd;
+      font-size: 13px;
+    }
+    .remove-btn {
+      color: #d90429;
+      background: none;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 16px;
+      margin: 12px 0;
+      color: #b80f57;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .wa-order-btn {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Floating WhatsApp Bar */
+    .bottom-wa {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 90;
+    }
+    .bottom-wa-text { font-size: 12px; font-weight: 600; color: #333; }
+    .bottom-wa-btn {
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    @media (min-width: 768px) {
+      .products { grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; }
+      .section-title, .trust-box { max-width: 1100px; margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">🎉 স্পেশাল অফার! অল ইন্ডিয়া ডেলিভারি ও WhatsApp-এ সরাসরি অর্ডার সুবিধা</div>
+
+  <header>
+    <div class="brand">
+      <h1>Bapan Custom Studio</h1>
+      <p>Handmade Bangles & Viral Gifts</p>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 কার্ট <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h2>সুন্দর হ্যান্ডমেড ব্যাঙ্গলস ও ভাইরাল গিফট</h2>
+    <p>সরাসরি ফেসবুক থেকে পছন্দ করে হোয়াটসঅ্যাপে অর্ডার করুন—কোনো ঝামেলা নেই!</p>
+    <div class="badges">
+      <span class="badge">✨ প্রিমিয়াম কোয়ালিটি</span>
+      <span class="badge">🚚 সারা ভারতে ডেলিভারি</span>
+      <span class="badge">💬 সহজ WhatsApp অর্ডার</span>
+    </div>
+  </section>
+
+  <div class="section-title">🔥 জনপ্রিয় ও ভাইরাল কালেকশন</div>
+  <div class="products" id="productList"></div>
+
+  <div class="trust-box">
+    <h3>📦 অর্ডার ও রিটার্ন পলিসি</h3>
+    • <b>সাইজ গাইড:</b> চুড়ি অর্ডারের আগে নিজের সঠিক সাইজ (2.2 / 2.4 / 2.6 / 2.8) সিলেক্ট করুন।<br>
+    • <b>পেমেন্ট:</b> WhatsApp-এ অর্ডার কনফার্ম হলে UPI / PhonePe / Razorpay লিংক দেওয়া হবে।<br>
+    • <b>রিটার্ন/এক্সচেঞ্জ:</b> ড্যামেজ প্রোডাক্টের ক্ষেত্রে পার্সেল খোলার <b>আনবক্সিং ভিডিও</b> বাধ্যতামূলক।
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-bg" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>আপনার অর্ডার লিস্ট</h3>
+        <button class="close-btn" onclick="closeCart()">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total-row">
+        <span>মোট দাম:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <input type="text" id="custName" class="form-input" placeholder="আপনার নাম (Name)">
+      <input type="tel" id="custPhone" class="form-input" placeholder="মোবাইল নম্বর (Phone Number)">
+      <textarea id="custAddress" class="form-input" rows="2" placeholder="সম্পূর্ণ ঠিকানা ও পিন কোড (Address & Pincode)"></textarea>
+      <button class="wa-order-btn" onclick="sendWhatsAppOrder()">📲 WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+    </div>
+  </div>
+
+  <div class="bottom-wa">
+    <span class="bottom-wa-text">কোনো প্রশ্ন আছে বা কাস্টম অর্ডার?</span>
+    <a class="bottom-wa-btn" href="https://wa.me/917001794927?text=হ্যালো%20Bapan%20Custom%20Studio,%20আমি%20প্রোডাক্ট%20সম্পর্কে%20জানতে%20চাই।" target="_blank">WhatsApp করুন</a>
+  </div>
+
+  <script>
+    // এখানে আপনার নিজের WhatsApp নম্বর বসান (91 সহ)
+    const WHATSAPP_NUMBER = "917001794927";
+
+    // এখানে আপনার নিজের প্রোডাক্টের নাম, দাম ও ছবির লিংক বসান
+    const products = [
+      {
+        id: 1,
+        name: "10mm Ocean Blue Resin Bangle",
+        price: 299,
+        oldPrice: 499,
+        img: "https://via.placeholder.com/400x400/0077b6/ffffff?text=Ocean+Blue+Bangle",
+        sizes: ["2.2", "2.4", "2.6", "2.8"]
+      },
+      {
+        id: 2,
+        name: "Gold-Plated Plastic Pola Bangle",
+        price: 249,
+        oldPrice: 399,
+        img: "https://via.placeholder.com/400x400/d90429/ffffff?text=Gold+Pola+Bangle",
+        sizes: ["2.2", "2.4", "2.6", "2.8"]
+      },
+      {
+        id: 3,
+        name: "Custom Photo Resin Gift Ring",
+        price: 199,
+        oldPrice: 349,
+        img: "https://via.placeholder.com/400x400/8338ec/ffffff?text=Resin+Ring",
+        sizes: ["Free Size"]
+      },
+      {
+        id: 4,
+        name: "Viral Trendy Combo Bangles Set",
+        price: 399,
+        oldPrice: 699,
+        img: "https://via.placeholder.com/400x400/ff006e/ffffff?text=Combo+Set",
+        sizes: ["2.2", "2.4", "2.6", "2.8"]
+      }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      const container = document.getElementById("productList");
+      container.innerHTML = products.map(p => `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="price-row">
+              <span class="price">₹${p.price}</span>
+              <span class="old-price">₹${p.oldPrice}</span>
+            </div>
+            <select class="size-select" id="size-${p.id}">
+              ${p.sizes.map(s => `<option value="${s}">Size: ${s}</option>`).join("")}
+            </select>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const size = document.getElementById(`size-${id}`).value;
+      cart.push({ ...product, size });
+      updateCartUI();
+      alert(`${product.name} (Size: ${size}) কার্টে যোগ হয়েছে!`);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("cartCount").innerText = cart.length;
+      const itemsDiv = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = "<p style='color:#777; font-size:13px; text-align:center; padding:14px 0;'>আপনার কার্ট এখন খালি।</p>";
+        document.getElementById("cartTotal").innerText = "₹0";
+        return;
+      }
+      let total = 0;
+      itemsDiv.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <div><b>${item.name}</b><br><small>Size: ${item.size}</small></div>
+            <div>₹${item.price} <button class="remove-btn" onclick="removeFromCart(${idx})">বাদ দিন</button></div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotal").innerText = "₹" + total;
+    }
+
+    function openCart() {
+      updateCartUI();
+      document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert("আগে কার্টে প্রোডাক্ট যোগ করুন!");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("দয়া করে আপনার নাম, ফোন নম্বর এবং ঠিকানা লিখুন।");
+        return;
+      }
+
+      let message = `*নতুন অর্ডার - Bapan Custom Studio*%0A%0A`;
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += item.price;
+        message += `${i + 1}. ${item.name} (Size: ${item.size}) - ₹${item.price}%0A`;
+      });
+      message += `%0A*মোট দাম:* ₹${total}%0A%0A`;
+      message += `*কাস্টমারের তথ্য:*%0Aনাম: ${name}%0Aফোন: ${phone}%0Aঠিকানা: ${address}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
