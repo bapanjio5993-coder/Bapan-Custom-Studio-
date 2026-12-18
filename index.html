@@ -466,24 +466,28 @@ for (let i = 11; i <= 25; i++) {
     let cart = [];
 
     function renderProducts() {
-      const container = document.getElementById("productList");
-      container.innerHTML = products.map(p => `
-        <div class="card">
-          <img src="${p.img}" alt="${p.name}">
-          <div class="card-body">
-            <div class="card-title">${p.name}</div>
-            <div class="price-row">
-              <span class="price">₹${p.price}</span>
-              <span class="old-price">₹${p.oldPrice}</span>
-            </div>
-            <select class="size-select" id="size-${p.id}">
-              ${p.sizes.map(s => `<option value="${s}">Size: ${s}</option>`).join("")}
-            </select>
-            <button class="add-btn" onclick="addToCart(${p.id})">+ কার্টে যোগ করুন</button>
-          </div>
+  const container = document.getElementById("productList");
+  container.innerHTML = products.map(p => {
+    const discount = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+    return `
+    <div class="card">
+      <img src="${p.img}" alt="${p.name}">
+      <div class="card-body">
+        <div class="card-title">${p.name}</div>
+        <div class="price-row">
+          <span class="price">₹${p.price}</span>
+          <span class="old-price">₹${p.oldPrice}</span>
+          <span style="color: #e60000; font-weight: bold; font-size: 13px; margin-left: 5px;">(${discount}% OFF)</span>
         </div>
-      `).join("");
-    }
+        <select class="size-select" id="size-${p.id}">
+          ${p.sizes.map(s => `<option value="${s}">Size: ${s}</option>`).join("")}
+        </select>
+        <button class="add-btn" onclick="addToCart(${p.id})">+ কার্টে যোগ করুন</button>
+      </div>
+    </div>
+    `;
+  }).join("");
+}
 
     function addToCart(id) {
       const product = products.find(p => p.id === id);
