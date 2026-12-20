@@ -555,7 +555,36 @@ for (let i = 11; i <= 25; i++) {
       message += `%0A*মোট দাম:* ₹${total}%0A%0A`;
       message += `*কাস্টমারের তথ্য:*%0Aনাম: ${name}%0Aফোন: ${phone}%0Aঠিকানা: ${address}`;
 
+      // Google Sheet-এ অর্ডার পাঠানোর কোড
+      sendOrderToSheet({
+        name: name,
+        phone: phone,
+        address: address,
+        cityPin: "",
+        product: cart.map(item => `${item.name} (${item.size})`).join(", "),
+        size: cart.map(item => item.size).join(", "),
+        qty: cart.length,
+        total: total,
+        payMode: "COD / WhatsApp",
+        advance: 0
+      });
+
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    }
+
+    async function sendOrderToSheet(orderData) {
+      const SHEET_WEBHOOK_URL = "PASTE_YOUR_WEB_APP_URL_HERE"; // <-- এখানে আপনার Apps Script লিংকটি বসান
+
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderData),
+        });
+      } catch (e) {
+        console.log("Sheet error:", e);
+      }
     }
 
     renderProducts();
