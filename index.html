@@ -141,6 +141,7 @@
       align-items: center;
       gap: 6px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .price {
       font-size: 15px;
@@ -301,7 +302,7 @@
 </head>
 <body>
 
-  <div class="top-bar">🎉 স্পেশাল অফার! অল ইন্ডিয়া ডেলিভারি ও WhatsApp-এ সরাসরি অর্ডার সুবিধা</div>
+  <div class="top-bar">🎉 স্পেশাল অফার! অল ইন্ডিয়া ডেলিভারি ও WhatsApp-এ সরাসরি অর্ডার সুবিধা</div>
 
   <header>
     <div class="brand">
@@ -315,21 +316,21 @@
 
   <section class="hero">
     <h2>সুন্দর হ্যান্ডমেড ব্যাঙ্গলস ও ভাইরাল গিফট</h2>
-    <p>সরাসরি ফেসবুক থেকে পছন্দ করে হোয়াটসঅ্যাপে অর্ডার করুন—কোনো ঝামেলা নেই!</p>
+    <p>সরাসরি ফেসবুক থেকে পছন্দ করে হোয়াটসঅ্যাপে অর্ডার করুন—কোনো ঝামেলা নেই!</p>
     <div class="badges">
-      <span class="badge">✨ প্রিমিয়াম কোয়ালিটি</span>
+      <span class="badge">✨ প্রিমিয়াম কোয়ালিটি</span>
       <span class="badge">🚚 সারা ভারতে ডেলিভারি</span>
       <span class="badge">💬 সহজ WhatsApp অর্ডার</span>
     </div>
   </section>
 
-  <div class="section-title">🔥 জনপ্রিয় ও ভাইরাল কালেকশন</div>
+  <div class="section-title">🔥 জনপ্রিয় ও ভাইরাল কালেকশন</div>
   <div class="products" id="productList"></div>
 
   <div class="trust-box">
     <h3>📦 অর্ডার ও রিটার্ন পলিসি</h3>
-    • <b>সাইজ গাইড:</b> চুড়ি অর্ডারের আগে নিজের সঠিক সাইজ (2.2 / 2.4 / 2.6 / 2.8) সিলেক্ট করুন।<br>
-    • <b>পেমেন্ট:</b> WhatsApp-এ অর্ডার কনফার্ম হলে UPI / PhonePe / Razorpay লিংক দেওয়া হবে।<br>
+    • <b>সাইজ গাইড:</b> চুড়ি অর্ডারের আগে নিজের সঠিক সাইজ (2.2 / 2.4 / 2.6 / 2.8) সিলেক্ট করুন।<br>
+    • <b>পেমেন্ট:</b> WhatsApp-এ অর্ডার কনফার্ম হলে UPI / PhonePe / Razorpay লিংক দেওয়া হবে।<br>
     • <b>রিটার্ন/এক্সচেঞ্জ:</b> ড্যামেজ প্রোডাক্টের ক্ষেত্রে পার্সেল খোলার <b>আনবক্সিং ভিডিও</b> বাধ্যতামূলক।
   </div>
 
@@ -358,10 +359,9 @@
   </div>
 
   <script>
-    // এখানে আপনার নিজের WhatsApp নম্বর বসান (91 সহ)
     const WHATSAPP_NUMBER = "917001794927";
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz8v2JUX72Y6Drx_z38VE_znf75ZRfPYPyPf54jymc7zQnrJV9HloVL51obHOeg7CCu/exec";
 
-    // এখানে আপনার নিজের প্রোডাক্টের নাম, দাম ও ছবির লিংক বসান
     const products = [
       {
         id: 1,
@@ -395,7 +395,7 @@
         img: "rose-resin-hero.jpeg",
         sizes: ["2.2", "2.4", "2.6", "2.8"]
       },
-    {
+      {
         id: 5,
         name: "Red Gold-Plated Pola Bangle",
         price: 249,
@@ -404,25 +404,25 @@
         img: "red-pola.jpg",
         sizes: ["2.2", "2.4", "2.6", "2.8"]
       },
-    {
+      {
         id: 6,
-        name: "Red Good-Plated Pola Bangle",
+        name: "Red Gold-Plated Pola Bangle",
         price: 249,
         oldPrice: 399,
         category: "Bangles",
         img: "red-paola.jpg",
         sizes: ["2.2", "2.4", "2.6", "2.8"]
       },
-    {
+      {
         id: 7,
-        name: "Red Gaad-Plated Pola Bangle",
+        name: "Red Gold-Plated Pola Bangle",
         price: 249,
         oldPrice: 399,
         category: "Bangles",
         img: "red-iola.jpg",
         sizes: ["2.2", "2.4", "2.6", "2.8"]
       },
-    {
+      {
         id: 8,
         name: "Red Gold-Plated Pola Bangle",
         price: 249,
@@ -431,7 +431,7 @@
         img: "red-pola.jpg",
         sizes: ["2.2", "2.4", "2.6", "2.8"]
       },
-    {
+      {
         id: 9,
         name: "Red Gold-Plated Pola Bangle",
         price: 249,
@@ -440,7 +440,7 @@
         img: "red-pola.jpg",
         sizes: ["2.2", "2.4", "2.6", "2.8"]
       },
-    {
+      {
         id: 10,
         name: "Red Gold-Plated Pola Bangle",
         price: 249,
@@ -450,51 +450,52 @@
         sizes: ["2.2", "2.4", "2.6", "2.8"]
       }
     ];
+
     // ১১ থেকে ২৫ পর্যন্ত অটোমেটিক প্রোডাক্ট জেনারেটর
-for (let i = 11; i <= 25; i++) {
-  products.push({
-    id: i,
-    name: `New Resin Bangle Design #${i}`,
-    price: 299,
-    oldPrice: 499,
-    category: "Bangles",
-    img: `product-${i}.jpg`,
-    sizes: ["2.2", "2.4", "2.6", "2.8"]
-  });
-}
+    for (let i = 11; i <= 25; i++) {
+      products.push({
+        id: i,
+        name: `New Resin Bangle Design #${i}`,
+        price: 299,
+        oldPrice: 499,
+        category: "Bangles",
+        img: `product-${i}.jpg`,
+        sizes: ["2.2", "2.4", "2.6", "2.8"]
+      });
+    }
 
     let cart = [];
 
     function renderProducts() {
-  const container = document.getElementById("productList");
-  container.innerHTML = products.map(p => {
-    const discount = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
-    return `
-    <div class="card">
-      <img src="${p.img}" alt="${p.name}">
-      <div class="card-body">
-        <div class="card-title">${p.name}</div>
-        <div class="price-row">
-          <span class="price">₹${p.price}</span>
-          <span class="old-price">₹${p.oldPrice}</span>
-          <span style="color: #e60000; font-weight: bold; font-size: 13px; margin-left: 5px;">(${discount}% OFF)</span>
+      const container = document.getElementById("productList");
+      container.innerHTML = products.map(p => {
+        const discount = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+        return `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="price-row">
+              <span class="price">₹${p.price}</span>
+              <span class="old-price">₹${p.oldPrice}</span>
+              <span style="color: #e60000; font-weight: bold; font-size: 13px;">(${discount}% OFF)</span>
+            </div>
+            <select class="size-select" id="size-${p.id}">
+              ${p.sizes.map(s => `<option value="${s}">Size: ${s}</option>`).join("")}
+            </select>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ কার্টে যোগ করুন</button>
+          </div>
         </div>
-        <select class="size-select" id="size-${p.id}">
-          ${p.sizes.map(s => `<option value="${s}">Size: ${s}</option>`).join("")}
-        </select>
-        <button class="add-btn" onclick="addToCart(${p.id})">+ কার্টে যোগ করুন</button>
-      </div>
-    </div>
-    `;
-  }).join("");
-}
+        `;
+      }).join("");
+    }
 
     function addToCart(id) {
       const product = products.find(p => p.id === id);
       const size = document.getElementById(`size-${id}`).value;
       cart.push({ ...product, size });
       updateCartUI();
-      alert(`${product.name} (Size: ${size}) কার্টে যোগ হয়েছে!`);
+      alert(`${product.name} (Size: ${size}) কার্টে যোগ হয়েছে!`);
     }
 
     function removeFromCart(index) {
@@ -532,7 +533,20 @@ for (let i = 11; i <= 25; i++) {
       document.getElementById("cartModal").style.display = "none";
     }
 
-    function sendWhatsAppOrder() {
+    async function sendOrderToSheet(orderData) {
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderData),
+        });
+      } catch (e) {
+        console.log("Sheet error:", e);
+      }
+    }
+
+    async function sendWhatsAppOrder() {
       if (cart.length === 0) {
         alert("আগে কার্টে প্রোডাক্ট যোগ করুন!");
         return;
@@ -542,7 +556,7 @@ for (let i = 11; i <= 25; i++) {
       const address = document.getElementById("custAddress").value.trim();
 
       if (!name || !phone || !address) {
-        alert("দয়া করে আপনার নাম, ফোন নম্বর এবং ঠিকানা লিখুন।");
+        alert("দয়া করে আপনার নাম, ফোন নম্বর এবং ঠিকানা লিখুন।");
         return;
       }
 
@@ -555,8 +569,8 @@ for (let i = 11; i <= 25; i++) {
       message += `%0A*মোট দাম:* ₹${total}%0A%0A`;
       message += `*কাস্টমারের তথ্য:*%0Aনাম: ${name}%0Aফোন: ${phone}%0Aঠিকানা: ${address}`;
 
-      // Google Sheet-এ অর্ডার পাঠানোর কোড
-      sendOrderToSheet({
+      // Google Sheet-এ অর্ডার সেভ হবে
+      await sendOrderToSheet({
         name: name,
         phone: phone,
         address: address,
@@ -572,32 +586,7 @@ for (let i = 11; i <= 25; i++) {
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
     }
 
-    async function sendOrderToSheet(orderData) {
-      const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz8v2JUX72Y6Drx_z38VE_znf75ZRfPYPyPf54jymc7zQnrJV9HloVL51obHOeg7CCu/exec"; // <-- এখানে আপনার Apps Script লিংকটি বসান
-
-      try {
-        await fetch(SHEET_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(orderData),
-        });
-      } catch (e) {
-        console.log("Sheet error:", e);
-      }
-    }
-
     renderProducts();
-  async function sendOrderToSheet(orderData) {
-  const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz8v2JUX72Y6Drx_z38VE_znf75ZRfPYPyPf54jymc7zQnrJV9HloVL51obHOeg7CCu/exec";
-
-  await fetch(SHEET_WEBHOOK_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(orderData),
-  });
-}
   </script>
 </body>
 </html>
