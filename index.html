@@ -573,7 +573,7 @@ for (let i = 11; i <= 25; i++) {
     }
 
     async function sendOrderToSheet(orderData) {
-      const SHEET_WEBHOOK_URL = "PASTE_YOUR_WEB_APP_URL_HERE"; // <-- এখানে আপনার Apps Script লিংকটি বসান
+      const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz8v2JUX72Y6Drx_z38VE_znf75ZRfPYPyPf54jymc7zQnrJV9HloVL51obHOeg7CCu/exec"; // <-- এখানে আপনার Apps Script লিংকটি বসান
 
       try {
         await fetch(SHEET_WEBHOOK_URL, {
